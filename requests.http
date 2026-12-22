@@ -1,0 +1,84 @@
+### Create profile (copy returned id into profileId)
+POST http://localhost:8080/api/profiles
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha@example.test",
+  "description": "Teaches Java to beginners",
+  "tags": [
+    "java"
+  ]
+}
+
+### Create listing (edit ownerId to match the profile)
+POST http://localhost:8080/api/listings
+Content-Type: application/json
+
+{
+  "title": "Java collections practice",
+  "description": "Beginner exercises on lists and maps",
+  "tags": [
+    "collections"
+  ],
+  "ownerId": 1
+}
+
+### List profiles
+GET http://localhost:8080/api/profiles
+
+### List listings
+GET http://localhost:8080/api/listings
+
+### Retrieve (replace IDs as needed)
+GET http://localhost:8080/api/profiles/1
+
+###
+GET http://localhost:8080/api/listings/1
+
+### Search
+GET http://localhost:8080/api/profiles/search?tag=JAVA
+
+###
+GET http://localhost:8080/api/listings/search?tag=COLLECTIONS
+
+###
+GET http://localhost:8080/api/listings/by-owner/1
+
+### Replace profile
+PUT http://localhost:8080/api/profiles/1
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha@example.test",
+  "description": "Teaches Java to beginners",
+  "tags": [
+    "java"
+  ]
+}
+
+### Replace listing
+PUT http://localhost:8080/api/listings/1
+Content-Type: application/json
+
+{
+  "title": "Java collections practice",
+  "description": "Beginner exercises on lists and maps",
+  "tags": [
+    "collections"
+  ],
+  "ownerId": 1
+}
+
+### Patch profile
+PATCH http://localhost:8080/api/profiles/1
+Content-Type: application/json
+
+{"description":"Updated profile"}
+
+### Patch listing
+PATCH http://localhost:8080/api/listings/1
+Content-Type: application/json
+
+{"description":"Updated listing"}
